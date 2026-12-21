@@ -1,0 +1,10 @@
+---
+name: skill-supply-chain-hygiene
+description: Check multi-skill repositories for root SKILL.md shadowing, missing frontmatter, unpinned remote runners, and context token bloat.
+---
+
+# skill-supply-chain-hygiene
+
+Use `uvx skillchk scan .` to enforce Grade-A skill hygiene.
+
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 138 platforms / 1,142 capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a).

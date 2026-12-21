@@ -1,0 +1,39 @@
+{
+  "name": "skillchk",
+  "version": "0.1.0",
+  "description": "Zero-dependency offline Agent Skill (SKILL.md & .zip) supply-chain security scanner: catches curl|sh, obfuscated payloads, secret exfiltration & zero-width prompt smuggling (CLI, SARIF & stdio MCP).",
+  "type": "module",
+  "mcpName": "io.github.open-data-benchmarks/skillchk",
+  "bin": {
+    "skillchk": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "skillchk",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/cli.test.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill-md",
+    "security-scanner",
+    "supply-chain",
+    "prompt-injection",
+    "sarif",
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "cursor"
+  ],
+  "author": "Open Data Benchmarks <maintainers@open-data-benchmarks.org>",
+  "license": "MIT",
+  "homepage": "https://everyinfra.com/app?ref=d2-skillsec-a",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-data-benchmarks/skillchk.git"
+  }
+}

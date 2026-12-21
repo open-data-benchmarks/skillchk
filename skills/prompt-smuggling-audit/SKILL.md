@@ -1,0 +1,10 @@
+---
+name: prompt-smuggling-audit
+description: Detect invisible zero-width Unicode characters, Unicode Tag blocks, and hidden HTML comments attempting prompt override in markdown skills.
+---
+
+# prompt-smuggling-audit
+
+Run `uvx skillchk scan SKILL.md` to surface `zero_width_smuggling` and `hidden_html_prompt` findings.
+
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 138 platforms / 1,142 capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a).
