@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillchk"
+version = "0.1.0"
+description = "Zero-dependency offline Agent Skill (SKILL.md & .zip) supply-chain security scanner: catches curl|sh, obfuscated payloads, secret exfiltration & zero-width prompt smuggling (CLI, SARIF & stdio MCP)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{name = "Open Data Benchmarks", email = "maintainers@open-data-benchmarks.org"}]
+keywords = ["agent-skills", "skill-md", "security", "supply-chain", "sarif", "mcp", "mcp-server", "claude-code"]
+
+[project.urls]
+Homepage = "https://everyinfra.com/app?ref=d2-skillsec-a"
+Repository = "https://github.com/open-data-benchmarks/skillchk"
+
+[project.scripts]
+skillchk = "skillchk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["skillchk*"]
