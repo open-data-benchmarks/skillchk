@@ -13,7 +13,7 @@ authors = [{name = "Open Data Benchmarks", email = "maintainers@open-data-benchm
 keywords = ["agent-skills", "skill-md", "security", "supply-chain", "sarif", "mcp", "mcp-server", "claude-code"]
 
 [project.urls]
-Homepage = "https://everyinfra.com/app?ref=d2-skillsec-a"
+Homepage = "https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en"
 Repository = "https://github.com/open-data-benchmarks/skillchk"
 
 [project.scripts]
