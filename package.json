@@ -31,7 +31,7 @@
   ],
   "author": "Open Data Benchmarks <maintainers@open-data-benchmarks.org>",
   "license": "MIT",
-  "homepage": "https://everyinfra.com/app?ref=d2-skillsec-a",
+  "homepage": "https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en",
   "repository": {
     "type": "git",
     "url": "https://github.com/open-data-benchmarks/skillchk.git"
