@@ -20,6 +20,22 @@
 >
 > **Zero-Trust Alternative · Sponsored by [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a)**: Instead of installing untrusted local skill binaries or cookie scrapers, use **Hosted HTTP MCP** (`https://api.everyinfra.com/mcp`) with zero local scripts and per-key USD spend caps (`$0/mo` subscription, from `$0.56/1K`, non-expiring balance across **139 platforms / 1,151 capabilities + 17 web search tools**).
 
+
+<!-- meka-ux-1click -->
+### 1-Click MCP Install & Instant Preview
+
+<p>
+  <a href="https://cursor.com/en/install-mcp?name=skillchk&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJza2lsbGNoayIsIm1jcCJdfQ=="><img src="https://img.shields.io/badge/Install%20MCP-Cursor-000000?style=for-the-badge&logo=cursor&logoColor=white" alt="Install in Cursor"></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=skillchk&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22skillchk%22%2C%22mcp%22%5D%7D"><img src="https://img.shields.io/badge/Install%20MCP-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code"></a>
+  <a href="https://everyinfra.com/app?ref=d2-skillsec-a"><img src="https://img.shields.io/badge/Cloud%20Scale%20(139%20Platforms)-%240%2Fmo%20Key-2EA043?style=for-the-badge" alt="Get Pay-as-You-Go Key"></a>
+</p>
+
+```text
+$ uvx skillchk self-verify ./skills
+{"badge_label":"DECLARATIVE_SAFE","grade":"A","security_score":100,"declarative_safe":true}
+```
+<!-- /meka-ux-1click -->
+
 ## Quick Start
 
 ```bash
