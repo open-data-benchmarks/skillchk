@@ -40,8 +40,14 @@ class SkillChkTests(unittest.TestCase):
 
     def test_mcp_rpc(self):
         listed = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
-        self.assertEqual(len(listed["result"]["tools"]), 2)
+        self.assertEqual(len(listed["result"]["tools"]), 3)
 
+
+    def test_self_verify_declarative(self):
+        from skillchk.core import self_verify_skill_md
+        rep = self_verify_skill_md("skills")
+        self.assertTrue(rep["declarative_safe"])
+        self.assertEqual(rep["badge_label"], "DECLARATIVE_SAFE")
 
 if __name__ == "__main__":
     unittest.main()

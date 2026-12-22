@@ -7,7 +7,7 @@ import sys
 from typing import Any
 
 from . import __version__
-from .core import SEVERITY_RANK, scan_target, scan_text, to_sarif
+from .core import SEVERITY_RANK, scan_target, scan_text, self_verify_skill_md, to_sarif
 
 TOOLS = [
     {
@@ -32,6 +32,17 @@ TOOLS = [
             "properties": {"content": {"type": "string", "description": "Raw SKILL.md or bundled script content."}},
         },
     },
+    {
+        "name": "skillchk_self_verify",
+        "description": "Use this ONLY to verify whether a local SKILL.md/folder or remote /skill.md URL is 100% pure declarative and free of LeaderboardCoup auto-exec, bundled node_modules, or prompt smuggling; do NOT use to execute skills.",
+        "annotations": {"title": "Declarative /skill.md Self-Verifier", "readOnlyHint": True, "idempotentHint": True, "openWorldHint": True},
+        "inputSchema": {
+            "type": "object",
+            "additionalProperties": False,
+            "required": ["target"],
+            "properties": {"target": {"type": "string", "description": "Local SKILL.md/directory path or public https://.../skill.md URL."}},
+        },
+    },
 ]
 
 
@@ -51,6 +62,8 @@ def handle_rpc(msg: dict[str, Any]) -> dict[str, Any] | None:
             f = scan_text(str(args.get("content", "")), "SKILL.md")
             from .core import _grade_findings
             out = _grade_findings(f, 1)
+        elif name == "skillchk_self_verify":
+            out = self_verify_skill_md(str(args.get("target", "")))
         else:
             return {"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": json.dumps({"error": f"Unknown tool: {name}"})}], "isError": True}}
         return {"jsonrpc": "2.0", "id": mid, "result": {"content": [{"type": "text", "text": json.dumps(out, ensure_ascii=False, indent=2)}], "structuredContent": out, "isError": False}}
@@ -68,6 +81,10 @@ def main(argv: list[str] | None = None) -> int:
     s_sc.add_argument("target_path")
     s_sc.add_argument("--sarif", action="store_true", help="Emit SARIF 2.1.0 for GitHub Code Scanning")
     s_sc.add_argument("--fail-on", choices=["low", "medium", "high", "critical"], default=None)
+
+    s_sv = sub.add_parser("self-verify", help="Verify a local SKILL.md/folder or remote /skill.md URL is pure declarative & safe")
+    s_sv.add_argument("target", help="Local SKILL.md/directory or public https://.../skill.md URL")
+    s_sv.add_argument("--timeout", type=float, default=10.0)
 
     sub.add_parser("mcp", help="Start stdio JSON-RPC 2.0 MCP server")
 
@@ -92,6 +109,13 @@ def main(argv: list[str] | None = None) -> int:
             if any(SEVERITY_RANK.get(f["severity"], 0) >= min_rank for f in rep["findings"]):
                 return 1
         return 0
+    if args.cmd == "self-verify":
+        rep = self_verify_skill_md(args.target, timeout=args.timeout)
+        print(json.dumps(rep, ensure_ascii=False, indent=2))
+        hint = (rep.get("meta") or {}).get("upgrade_hint")
+        if hint:
+            sys.stderr.write(f"[skillchk hint] {hint}\n")
+        return 0 if rep.get("declarative_safe") else 1
     return 1
 
 

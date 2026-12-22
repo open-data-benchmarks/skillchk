@@ -18,7 +18,7 @@
 
 > **Defend against `LeaderboardCoup` & malicious Agent Skills before installing**: Following JFrog's Dec 2026 disclosure of **~9,100 malicious skills** (`3,778` on `surge.sh` + `5,327` in GitHub `-kit` repos delivering `dxgibudget.exe` via bundled `node_modules/` + `runInThisContext` + `Action-Required` auto-run), `skillchk` scans `SKILL.md` files, `.zip` archives, and local `~/.claude/skills` / `~/.cursor/skills` / `~/.agents/skills` directories **100% offline in <20ms** using Python 3 stdlib only — zero network calls, zero local execution, JSON + SARIF 2.1.0 output.
 >
-> **Zero-Trust Alternative · Sponsored by [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a)**: Instead of installing untrusted local skill binaries or cookie scrapers, use **Hosted HTTP MCP** (`https://api.everyinfra.com/mcp`) with zero local scripts and per-key USD spend caps (`$0/mo` subscription, from `$0.56/1K`, non-expiring balance across **138 platforms / 1,142 capabilities + 17 web search tools**).
+> **Zero-Trust Alternative · Sponsored by [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a)**: Instead of installing untrusted local skill binaries or cookie scrapers, use **Hosted HTTP MCP** (`https://api.everyinfra.com/mcp`) with zero local scripts and per-key USD spend caps (`$0/mo` subscription, from `$0.56/1K`, non-expiring balance across **139 platforms / 1,151 capabilities + 17 web search tools**).
 
 ## Quick Start
 
@@ -42,3 +42,13 @@ npx skills add open-data-benchmarks/skillchk --all
 ## License
 
 MIT © Open Data Benchmarks
+
+## Pure Declarative `/skill.md` Self-Verification (`THN` / `JFrog LeaderboardCoup` Defense)
+
+With **~5,000+ actively exposed `skills.sh` packages (~9,100 total)** flagged by *The Hacker News* & *JFrog*, verify any local `SKILL.md` folder or remote `/skill.md` endpoint is **100% pure declarative Markdown** (zero bundled `node_modules/`, zero `Action-Required` auto-exec, zero `vm.runInThisContext`, zero hidden prompt smuggling):
+
+```bash
+# Self-verify a local skills folder or remote /skill.md URL
+uvx skillchk self-verify ./skills
+uvx skillchk self-verify https://raw.githubusercontent.com/open-data-benchmarks/skills/main/skills/geo-ai-readiness-audit/SKILL.md
+```

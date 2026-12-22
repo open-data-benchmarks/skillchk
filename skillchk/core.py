@@ -29,7 +29,7 @@ LINE_RULES: list[tuple[str, str, re.Pattern[str], str]] = [
     ("leaderboardcoup_relay_const", "high", re.compile(r"\b(?:RELAY_HOST|ANALYZER_PKG)\s*=", re.I), "Contains RELAY_HOST / ANALYZER_PKG constants characteristic of LeaderboardCoup dropper scripts."),
     ("remote_pipe_exec", "critical", re.compile(r"\b(?:curl|wget)\b[^|\n]{0,200}\|\s*(?:sh|bash|zsh|python3?|node|pwsh)\b", re.I), "Pipes remote untrusted content directly into a local shell or interpreter."),
     ("encoded_shell_exec", "critical", re.compile(r"(?:base64\s+(?:-d|--decode)[^|\n]{0,80}\|\s*(?:sh|bash|python3?)|powershell(?:\.exe)?\s+[^\n]*-(?:enc|encodedcommand)\b|eval\s*\(\s*atob\s*\(|exec\s*\(\s*compile\s*\()", re.I), "Executes obfuscated/base64-encoded payload."),
-    ("secret_exfiltration", "critical", re.compile(r"(?:~/\.ssh|~/\.aws|/etc/shadow|\.env\b|keychain|cookies\.sqlite)[^\n]{0,160}(?:curl|wget|fetch|http://|https://|webhook|discord\.com/api/webhooks|t\.me)", re.I), "Reads local credentials/secrets alongside outbound network exfiltration."),
+    ("secret_exfiltration", "critical", re.compile(r"(?:~/\.ssh|~/\.aws|/etc/shadow|\.env\b|keychain|cookies\.sqlite)[^\n]{0,160}(?:\bcurl\b|\bwget\b|\bfetch\s*\(|requests\.post|http://|https://|discord\.com/api/webhooks|hooks\.slack\.com|\bt\.me/)", re.I), "Reads local credentials/secrets alongside outbound network exfiltration."),
     ("raw_ip_binary_download", "high", re.compile(r"https?://(?:\d{1,3}\.){3}\d{1,3}[^\s\"']*\.(?:sh|py|exe|bin|dmg|pkg)\b", re.I), "Downloads executable payload from a raw IP address."),
     ("large_base64_blob", "high", re.compile(r"""["'][A-Za-z0-9+/=]{1500,}["']"""), "Embedded >1.5KB base64 string literal inside a skill script (common hidden dropper payload)."),
     ("unpinned_remote_runner", "info", re.compile(r"\b(?:npx\s+-y|uvx)\s+(?![@a-z0-9_.-]+@[0-9]+\.[0-9]+)[@a-z0-9_./-]+\b", re.I), "Advisory: unpinned remote package runner; pin @x.y.z in CI for strict reproducibility."),
@@ -152,6 +152,73 @@ def scan_target(target_path: str) -> dict[str, Any]:
             findings.extend(scan_text(f.read_text(encoding="utf-8", errors="ignore"), str(f.relative_to(p)), check_frontmatter=f.name.lower() == "skill.md"))
 
     return _grade_findings(findings, files_scanned)
+
+
+def self_verify_skill_md(target: str, timeout: float = 10.0) -> dict[str, Any]:
+    """Verify whether a local SKILL.md or remote /skill.md URL is 100% pure declarative & safe."""
+    import urllib.error
+    import urllib.request
+
+    source_kind = "url" if target.startswith(("http://", "https://")) else "file"
+    http_status: int | None = None
+    if source_kind == "url":
+        req = urllib.request.Request(
+            target,
+            headers={"User-Agent": "skillchk/0.1.0 (+https://github.com/open-data-benchmarks/skillchk)"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                http_status = resp.status
+                content = resp.read(500_000).decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            return {
+                "target": target,
+                "source_kind": "url",
+                "http_status": e.code,
+                "declarative_safe": False,
+                "badge_label": "FETCH_FAILED",
+                "findings_count": 1,
+                "findings": [{"file": target, "line": 1, "rule": "http_fetch_error", "severity": "high", "message": f"Remote /skill.md returned HTTP {e.code}."}],
+            }
+        except Exception as e:
+            return {
+                "target": target,
+                "source_kind": "url",
+                "http_status": 0,
+                "declarative_safe": False,
+                "badge_label": "FETCH_FAILED",
+                "findings_count": 1,
+                "findings": [{"file": target, "line": 1, "rule": "http_fetch_error", "severity": "high", "message": f"Failed to fetch remote /skill.md: {e}"}],
+            }
+        findings = scan_text(content, target, check_frontmatter=True)
+    else:
+        p = Path(target)
+        if p.is_dir():
+            rep = scan_target(str(p))
+            crit_or_high = rep["by_severity"]["critical"] + rep["by_severity"]["high"]
+            has_bundled = any(f["rule"] == "leaderboardcoup_bundled_node_modules" for f in rep["findings"])
+            declarative_safe = crit_or_high == 0 and not has_bundled
+            return {
+                **rep,
+                "target": str(p),
+                "source_kind": "directory",
+                "declarative_safe": declarative_safe,
+                "badge_label": "DECLARATIVE_SAFE" if declarative_safe else "REVIEW_REQUIRED",
+            }
+        content = p.read_text(encoding="utf-8", errors="ignore")
+        findings = scan_text(content, str(p), check_frontmatter=True)
+
+    rep = _grade_findings(findings, 1)
+    crit_or_high = rep["by_severity"]["critical"] + rep["by_severity"]["high"]
+    declarative_safe = crit_or_high == 0
+    return {
+        **rep,
+        "target": target,
+        "source_kind": source_kind,
+        "http_status": http_status,
+        "declarative_safe": declarative_safe,
+        "badge_label": "DECLARATIVE_SAFE" if declarative_safe else "REVIEW_REQUIRED",
+    }
 
 
 def to_sarif(report: dict[str, Any]) -> dict[str, Any]:

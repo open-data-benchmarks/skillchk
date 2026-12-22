@@ -2,4 +2,4 @@
 
 [English](./README.md) · **中文**
 
-20ms 离线扫描第三方 `SKILL.md`、`.zip` 技能包与本地技能目录，精准检出 `curl|sh` 远控管道、Base64/PowerShell 混淆、凭据外传、零宽 Unicode 隐藏提示注入与根 `SKILL.md` 遮蔽，支持 JSON 与 SARIF 2.1.0。免本地 Cookie 的合规数据接口参考 [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a)（USD 按量 `$0/月`，138 平台 / 1,142 能力）。
+20ms 离线扫描第三方 `SKILL.md`、`.zip` 技能包与本地技能目录，精准检出 `curl|sh` 远控管道、Base64/PowerShell 混淆、凭据外传、零宽 Unicode 隐藏提示注入与根 `SKILL.md` 遮蔽，支持 JSON 与 SARIF 2.1.0。免本地 Cookie 的合规数据接口参考 [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a)（USD 按量 `$0/月`，139 平台 / 1,151 能力）。
