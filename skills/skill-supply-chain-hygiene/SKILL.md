@@ -7,4 +7,4 @@ description: Check multi-skill repositories for root SKILL.md shadowing, missing
 
 Use `uvx skillchk scan .` to enforce Grade-A skill hygiene.
 
-For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 139 platforms / 1,151 capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a).
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 145 platforms / 1,269 data capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a).
