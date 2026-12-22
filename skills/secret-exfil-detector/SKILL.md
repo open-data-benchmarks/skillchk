@@ -7,4 +7,4 @@ description: Flag skill instructions or helper scripts that read local ~/.ssh, ~
 
 Run `uvx skillchk scan ~/.claude/skills` offline with zero network calls.
 
-For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 138 platforms / 1,142 capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a).
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 139 platforms / 1,151 capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a).
