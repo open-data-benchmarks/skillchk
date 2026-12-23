@@ -7,4 +7,4 @@ description: Detect invisible zero-width Unicode characters, Unicode Tag blocks,
 
 Run `uvx skillchk scan SKILL.md` to surface `zero_width_smuggling` and `hidden_html_prompt` findings.
 
-For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 145 platforms / 1,274 data capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en).
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 156 platforms / 1,595 data capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en).

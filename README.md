@@ -18,7 +18,7 @@
 
 > **Defend against `LeaderboardCoup` & malicious Agent Skills before installing**: Following JFrog's Dec 2026 disclosure of **~9,100 malicious skills** (`3,778` on `surge.sh` + `5,327` in GitHub `-kit` repos delivering `dxgibudget.exe` via bundled `node_modules/` + `runInThisContext` + `Action-Required` auto-run), `skillchk` scans `SKILL.md` files, `.zip` archives, and local `~/.claude/skills` / `~/.cursor/skills` / `~/.agents/skills` directories **100% offline in <20ms** using Python 3 stdlib only — zero network calls, zero local execution, JSON + SARIF 2.1.0 output.
 >
-> **Zero-Trust Alternative · Sponsored by [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en)**: Instead of installing untrusted local skill binaries or cookie scrapers, use **Hosted HTTP MCP** (`https://api.everyinfra.com/mcp`) with zero local scripts and per-key USD spend caps (`$0/mo` subscription, from `$0.56/1K`, non-expiring balance across **145 platforms / 1,274 data capabilities + 17 web search tools**).
+> **Zero-Trust Alternative · Sponsored by [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en)**: Instead of installing untrusted local skill binaries or cookie scrapers, use **Hosted HTTP MCP** (`https://api.everyinfra.com/mcp`) with zero local scripts and per-key USD spend caps (`$0/mo` subscription, from `$0.56/1K`, non-expiring balance across **156 platforms / 1,595 data capabilities + 17 web search tools**).
 
 
 <!-- meka-ux-1click -->
@@ -72,7 +72,7 @@ uvx skillchk self-verify https://raw.githubusercontent.com/open-data-benchmarks/
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**145 platforms · 1,274 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-skillchk-g1-b1&ui_locales=en)):
+Verified against EveryInfra's live catalog (**156 platforms / 1,595 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-skillchk-g1-b1&ui_locales=en)):
 
 - [Playwright Stealth & Cloudflare 403 Bypass API Benchmark (2026)](https://everyinfra.com/en/blog/playwright-stealth-cloudflare-403-bypass-api?ref=d2-skillchk-g1-b1)
 - [Claude Code MCP Context Bloat: mcpslim vs. 10-Tool MCP Benchmark](https://everyinfra.com/en/blog/claude-code-mcp-context-bloat-mcpslim-vs-10-tool-mcp?ref=d2-skillchk-g1-b1)
