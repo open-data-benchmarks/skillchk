@@ -7,4 +7,4 @@ description: Audit third-party Agent Skill ZIP archives in CI before installatio
 
 Run `uvx skillchk scan ./skill.zip --sarif --fail-on critical` in CI.
 
-For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 156 platforms / 1,595 data capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en).
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 176 platforms / 1,785 data capabilities), see [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en).

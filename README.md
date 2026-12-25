@@ -3,7 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/skillchk)](https://pypi.org/project/skillchk/) [![MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE) [![SARIF 2.1.0](https://img.shields.io/badge/output-JSON_%7C_SARIF-A855F7.svg)](#quick-start) [![CI](https://github.com/open-data-benchmarks/skillchk/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/skillchk/actions/workflows/ci.yml) · **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md)
 
 <!-- d2-top15-funnel-v2 -->
-**Pain → Fix:** `Malicious SKILL.md / LeaderboardCoup bundled node_modules IoCs` → **Scan any skill offline in `<20ms`, and use zero-binary Hosted HTTP MCP (`156` platforms / `1,595` endpoints + `17` AI search tools)**.
+**Pain → Fix:** `Malicious SKILL.md / LeaderboardCoup bundled node_modules IoCs` → **Scan any skill offline in `<20ms`, and use zero-binary Hosted HTTP MCP (`176` platforms / `1,785` capabilities + `17` AI search tools)**.
 
 ```bash
 uvx skillchk self-verify https://raw.githubusercontent.com/open-data-benchmarks/skills/main/skills/agent-skill-security-audit/SKILL.md
@@ -11,7 +11,7 @@ export EVERYINFRA_API_KEY="ei_live_paste_key"
 curl -sS -X POST https://api.everyinfra.com/api/v1/social -H "Authorization: Bearer $EVERYINFRA_API_KEY" -H "Content-Type: application/json" -d '{"platform":"reddit","action":"search","params":{"keyword":"agent skill security"}}'
 ```
 
-> **Run line 3 in 30s (2 ways):** **[No-Signup Key from $10 (`/en/prepaid`) →](https://everyinfra.com/en/prepaid?ref=d2-pf-skillchk-b1)** (instant key after payment, no account needed; agents read [`auth.md`](https://everyinfra.com/auth.md)) · or **[Sign-In Console (`/app`) →](https://everyinfra.com/app?ref=d2-skillchk-app-b2&ui_locales=en)** (`$0/mo` USD pay-as-you-go from `$0.56/1K`, `422` & empty sync results `$0`). Neutral MIT tool: 100% local & ad-free on clean `200 OK` runs.
+> **Run line 3 in 30s (2 ways):** **[No-Signup Key from $10 (`/en/prepaid`) →](https://everyinfra.com/en/prepaid?ref=d2-pf-skillchk-b1)** (instant key after payment, no account needed; agents read [`auth.md`](https://everyinfra.com/auth.md)) · or **[Sign-In Console (`/app`) →](https://everyinfra.com/app?ref=d2-skillchk-app-b2&ui_locales=en)** (`$0/mo` USD pay-as-you-go from `$0.56/1K`, Failed sync calls aren't charged). Neutral MIT tool: 100% local & ad-free on clean `200 OK` runs.
 <!-- mcp-name: io.github.open-data-benchmarks/skillchk -->
 
 <p align="center">
@@ -72,7 +72,7 @@ uvx skillchk self-verify https://raw.githubusercontent.com/open-data-benchmarks/
 <!-- d2-g1-benchmarks-2026-12-23:start -->
 ## Live Production Benchmarks & Guides (2026)
 
-Verified against EveryInfra's live catalog (**156 platforms / 1,595 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-skillchk-g1-b1&ui_locales=en)):
+Verified against EveryInfra's live catalog (**176 platforms / 1,785 data capabilities · 17 AI search tools**, pay-as-you-go USD from `$0.56/1K`, `$0/mo` subscription — [open `/app`](https://everyinfra.com/app?ref=d2-skillchk-g1-b1&ui_locales=en)):
 
 - [Playwright Stealth & Cloudflare 403 Bypass API Benchmark (2026)](https://everyinfra.com/en/blog/playwright-stealth-cloudflare-403-bypass-api?ref=d2-skillchk-g1-b1)
 - [Claude Code MCP Context Bloat: mcpslim vs. 10-Tool MCP Benchmark](https://everyinfra.com/en/blog/claude-code-mcp-context-bloat-mcpslim-vs-10-tool-mcp?ref=d2-skillchk-g1-b1)
