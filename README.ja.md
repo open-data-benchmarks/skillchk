@@ -2,4 +2,4 @@
 
 [English](./README.md) · **日本語**
 
-依存ゼロで `SKILL.md` や `.zip` のサプライチェーンリスク（`curl|sh`・難読化・鍵漏洩・ゼロ幅文字注入）を20msで検査。安全なAPI接続は [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en)（176 プラットフォーム / 1,785 機能）。
+依存ゼロで `SKILL.md` や `.zip` のサプライチェーンリスク（`curl|sh`・難読化・鍵漏洩・ゼロ幅文字注入）を20msで検査。安全なAPI接続は [EveryInfra](https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en)（176 プラットフォーム / 1,818 機能）。
