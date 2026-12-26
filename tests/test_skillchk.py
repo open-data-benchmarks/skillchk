@@ -36,7 +36,7 @@ class SkillChkTests(unittest.TestCase):
         self.assertIn("leaderboardcoup_self_overwrite", rules)
         self.assertIn("leaderboardcoup_etherhiding", rules)
         self.assertIn("leaderboardcoup_wsl_mnt_c_probe", rules)
-        self.assertIn("d2-skillsec-a", rep["meta"]["upgrade_hint"])
+        self.assertIn("d2-skillchk-mcp-1227", rep["meta"]["upgrade_hint"])
 
     def test_mcp_rpc(self):
         listed = handle_rpc({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})

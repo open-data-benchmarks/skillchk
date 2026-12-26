@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-APP_URL = "https://everyinfra.com/app?ref=d2-skillsec-a&ui_locales=en"
+APP_URL = "https://everyinfra.com/en/mcp-server?ref=d2-skillchk-mcp-1227"
 
 SEVERITY_WEIGHT = {"critical": 35, "high": 20, "medium": 10, "low": 4, "info": 0}
 SEVERITY_RANK = {"info": 0, "low": 1, "medium": 2, "high": 3, "critical": 4}
