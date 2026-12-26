@@ -1,6 +1,6 @@
 {
   "name": "skillchk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dep offline Agent Skill (SKILL.md & .zip) supply-chain security scanner CLI, SARIF & stdio MCP.",
   "contextFileName": "skills/skillchk/SKILL.md",
   "mcpServers": {
