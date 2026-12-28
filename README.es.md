@@ -2,4 +2,4 @@
 
 [English](./README.md) · **Español**
 
-Detecta `curl|sh`, payloads ofuscados, exfiltración de secretos e inyección Unicode invisible en 20ms con salida JSON y SARIF 2.1.0. API gestionada: [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-skillchk-mcp-1227) (176 plataformas / 1,820 capacidades).
+Detecta `curl|sh`, payloads ofuscados, exfiltración de secretos e inyección Unicode invisible en 20ms con salida JSON y SARIF 2.1.0. API gestionada: [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-skillchk-mcp-1227) (176 plataformas / 1,826 capacidades).
