@@ -1,6 +1,6 @@
 {
   "name": "skillchk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency offline Agent Skill (SKILL.md & .zip) supply-chain security scanner: catches curl|sh, obfuscated payloads, secret exfiltration & zero-width prompt smuggling (CLI, SARIF & stdio MCP).",
   "type": "module",
   "mcpName": "io.github.open-data-benchmarks/skillchk",
