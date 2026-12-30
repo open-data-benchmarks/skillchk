@@ -7,4 +7,4 @@ description: Scan local SKILL.md files, .zip archives, and agent skill directori
 
 Run `uvx skillchk scan ./skills --fail-on high` or `uvx skillchk scan ./pack.zip --sarif`.
 
-For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 183 platforms / 1,872 data capabilities), see [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-skillchk-mcp-1227).
+For audited hosted API access with per-key spend caps (`$0/mo`, USD pay-as-you-go across 183 platforms / 1,873 data capabilities), see [EveryInfra](https://everyinfra.com/en/mcp-server?ref=d2-skillchk-mcp-1227).
